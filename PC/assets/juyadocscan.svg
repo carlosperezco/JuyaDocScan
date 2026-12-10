@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Icono de JuyaDocScan: la hoja del documento es el caparazón de una tortuga (identidad de
+     DonatellaTech) y las cuatro esquinas que el usuario ajusta son sus patas.
+     Diseño original, licencia MIT (igual que el programa). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E6FD9"/>
+  <!-- Tortuga: patas, cola y cabeza (debajo de la hoja) -->
+  <g fill="#43B05C">
+    <ellipse cx="58" cy="60" rx="25" ry="14" transform="rotate(-35 58 60)"/>
+    <ellipse cx="198" cy="52" rx="25" ry="14" transform="rotate(35 198 52)"/>
+    <ellipse cx="212" cy="214" rx="25" ry="14" transform="rotate(-35 212 214)"/>
+    <ellipse cx="48" cy="222" rx="25" ry="14" transform="rotate(35 48 222)"/>
+    <path d="M118 206 L138 204 L131 232 Z"/>
+    <ellipse cx="127" cy="40" rx="22" ry="25"/>
+  </g>
+  <g fill="#103A73">
+    <circle cx="118" cy="33" r="4"/>
+    <circle cx="136" cy="32" r="4"/>
+  </g>
+  <!-- Hoja en perspectiva = caparazón -->
+  <path d="M74 70 L182 62 L198 200 L62 210 Z" fill="#FFFFFF" stroke="#2E8A45" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M90 98 L168 92 M92 120 L170 114 M94 142 L150 138" stroke="#9DB8DE" stroke-width="9" stroke-linecap="round"/>
+  <!-- Esquinas seleccionadas -->
+  <g fill="#FFC531" stroke="#1E6FD9" stroke-width="5">
+    <circle cx="74" cy="70" r="12"/>
+    <circle cx="182" cy="62" r="12"/>
+    <circle cx="198" cy="200" r="12"/>
+    <circle cx="62" cy="210" r="12"/>
+  </g>
+  <!-- Etiqueta PDF -->
+  <rect x="98" y="156" width="82" height="38" rx="9" fill="#E5383B"/>
+  <text x="139" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PDF</text>
+</svg>

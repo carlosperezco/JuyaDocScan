@@ -1,0 +1,114 @@
+# JuyaDocScan - English
+# Format: key = value. "\n" is a line break. {1}, {2}... are replaced.
+
+menu.file = _File
+menu.page = _Page
+menu.language = _Language
+menu.help = _Help
+
+action.open = _Open images…
+action.open.short = Open
+action.open.tip = Open one or more photos of documents
+action.open.button = Open images…
+action.save = _Save PDF…
+action.save.short = Save PDF
+action.save.tip = Create the PDF with all pages
+action.discard = _Discard all
+action.preferences = _Preferences…
+action.quit = _Quit
+action.rotate_left = Rotate _left
+action.rotate_left.short = Left
+action.rotate_right = Rotate _right
+action.rotate_right.short = Right
+action.detect = _Detect corners
+action.detect.short = Detect
+action.full = Use the _whole image
+action.full.short = Whole
+action.filter_all = Apply this _filter to all pages
+action.move_up = Move page _up
+action.move_down = Move page _down
+action.remove = _Remove page
+action.support = _Support the project…
+action.about = _About
+
+toolbar.filter.tip = Page filter
+toolbar.preview = Preview
+toolbar.preview.tip = Show the page as it will look in the PDF
+toolbar.page_size = Page:
+
+page.a4 = A4
+page.letter = Letter
+page.auto = Automatic
+page.auto.tip = Each page takes the size of its image (pixels / dpi).
+page.number = Page {1}
+
+filter.original = Original
+filter.enhanced = Enhanced
+filter.gray = Grayscale
+filter.bw = Black and white
+
+welcome.message = Open photos of documents, adjust the four corners of each sheet and save them together in a single PDF.\nEverything is processed on this computer, with no internet connection.
+welcome.drop = You can also drag the images onto this window.
+
+open.title = Open images
+open.filter.images = Images (JPEG, PNG, WebP, TIFF, BMP)
+save.title = Save PDF
+file.prefix = document
+
+button.open = _Open
+button.save = _Save
+button.cancel = _Cancel
+button.close = _Close
+button.ok = _OK
+button.yes = _Yes
+button.open_pdf = Open PDF
+
+status.ready = Ready
+status.loading = Loading images ({1} pending)…
+status.pages = {1} pages
+status.saving = Creating the PDF…
+status.saved = Saved: {1}
+status.save_failed = The PDF could not be saved
+status.discarded = Pages discarded
+
+saved.message = PDF saved to:\n{1}
+saved.renamed = A file named “{1}” already existed. It was not overwritten: the PDF was saved under another name.
+
+confirm.discard = Discard all pages? Nothing will be saved.
+confirm.quit = There are unsaved pages. Quit and discard them?
+
+prefs.title = Preferences
+prefs.language.system = System language
+prefs.quality = JPEG quality
+prefs.quality.tip = Higher quality = bigger file. 85 is a good balance.
+prefs.dpi = Maximum resolution (dpi)
+prefs.dpi.tip = 200 dpi is enough to read and print; 300 for documents with very small print.
+
+language.en = English
+language.es = Español
+language.it = Italiano
+
+support.title = Support the project
+support.text = This program is free and open source. If you find it useful, you can buy the author a coffee.\n\nIt is a voluntary donation: it gives no right to support or priority and it is not a subscription.
+support.open = Open the donation page
+
+about.description = Turns photos of documents into PDF: corrects perspective, enhances the image and joins several pages into a single file. Works offline and never overwrites files.
+about.principles = Free software (MIT license), local and without telemetry.
+about.libraries = Libraries
+about.ijg = This software is based in part on the work of the Independent JPEG Group.
+about.licenses = Third-party licenses: {1}
+about.mission = Our mission is to create innovative, high-quality engineering solutions, developing software (SW) and firmware (FW) for home and industrial systems in key areas such as agriculture, livestock farming and the hospital sector, always focused on benefiting the community, preserving nature and improving human health.
+about.vision = Our vision is to be a global reference in the development of technologies that promote a positive impact on society and the environment. We believe in a future where respect, diversity and multiculturalism are fundamental, and in the power of combining theoretical knowledge with practical implementation to solve the challenges of the present and the future.
+
+error.read = The file could not be read.
+error.decode = The file is not a supported image (JPEG, PNG, WebP, TIFF or BMP).
+error.corners = The corners do not form a valid quadrilateral.
+error.encode = The page could not be encoded.
+error.pdf = The PDF could not be created.
+error.write = The output file could not be created. Check that the folder exists and that you can write to it.
+error.nopages = There are no pages.
+error.filter = Unknown filter.
+error.unknown = Unknown error.
+error.open_file = “{1}” could not be opened.
+error.settings = The preferences could not be saved.
+error.busy = Please wait until the PDF has been saved.

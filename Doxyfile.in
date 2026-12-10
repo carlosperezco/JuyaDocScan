@@ -1,0 +1,15 @@
+# Documentación del código (Doxygen). Plantilla: CMake la rellena con la versión.
+#   cmake --build build --target docs  ->  docs/html
+PROJECT_NAME           = JuyaDocScan
+PROJECT_BRIEF          = "Document photos to PDF"
+PROJECT_NUMBER         = @PROJECT_VERSION@
+OUTPUT_DIRECTORY       = @JUYADOCSCAN_ROOT@/docs
+OUTPUT_LANGUAGE        = Spanish
+INPUT                  = @JUYADOCSCAN_ROOT@/core @JUYADOCSCAN_ROOT@/PC/app @JUYADOCSCAN_ROOT@/PC/gui @JUYADOCSCAN_ROOT@/README.md
+FILE_PATTERNS          = *.h *.cpp *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = @JUYADOCSCAN_ROOT@/README.md
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+GENERATE_LATEX         = NO
+QUIET                  = YES

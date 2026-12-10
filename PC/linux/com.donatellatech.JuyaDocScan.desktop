@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=JuyaDocScan
+GenericName=Document scanner
+GenericName[es]=Escáner de documentos
+GenericName[it]=Scanner di documenti
+Comment=Turn photos of documents into PDF
+Comment[es]=Convierte fotos de documentos en PDF
+Comment[it]=Trasforma foto di documenti in PDF
+Exec=juyadocscan %F
+Icon=com.donatellatech.JuyaDocScan
+Terminal=false
+Categories=Graphics;Scanning;Office;
+MimeType=image/jpeg;image/png;image/webp;image/tiff;image/bmp;
+Keywords=scan;pdf;document;photo;perspective;

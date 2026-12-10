@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.donatellatech.JuyaDocScan</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>JuyaDocScan</name>
+  <summary>Turn photos of documents into PDF</summary>
+  <summary xml:lang="es">Convierte fotos de documentos en PDF</summary>
+  <summary xml:lang="it">Trasforma foto di documenti in PDF</summary>
+  <description>
+    <p>Open photos of documents, adjust the four corners of each sheet, choose a filter and save all pages in a single PDF. Works offline and never overwrites files.</p>
+  </description>
+  <developer id="com.donatellatech">
+    <name>DonatellaTech</name>
+  </developer>
+  <url type="homepage">https://donatellatech.com/JuyaDocScan</url>
+  <url type="vcs-browser">https://github.com/carlosperezco/JuyaDocScan</url>
+  <launchable type="desktop-id">com.donatellatech.JuyaDocScan.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+</component>

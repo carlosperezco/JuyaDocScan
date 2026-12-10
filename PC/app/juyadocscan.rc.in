@@ -1,0 +1,31 @@
+// Icono y datos de versión del ejecutable de Windows (generado por CMake).
+#include <winver.h>
+
+IDI_ICON1 ICON "@CMAKE_CURRENT_SOURCE_DIR@/assets/juyadocscan.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION  @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "@JUYADOCSCAN_ORG@"
+            VALUE "Comments",         "@JUYADOCSCAN_WEBSITE@"
+            VALUE "FileDescription",  "@PROJECT_NAME@ - @JUYADOCSCAN_DESCRIPTION@"
+            VALUE "FileVersion",      "@PROJECT_VERSION@"
+            VALUE "InternalName",     "@JUYADOCSCAN_EXE@"
+            VALUE "LegalCopyright",   "Copyright (c) @JUYADOCSCAN_YEAR@ @JUYADOCSCAN_AUTHOR@ (@JUYADOCSCAN_ORG@). MIT License."
+            VALUE "OriginalFilename", "@JUYADOCSCAN_EXE@.exe"
+            VALUE "ProductName",      "@PROJECT_NAME@"
+            VALUE "ProductVersion",   "@PROJECT_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

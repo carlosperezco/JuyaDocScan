@@ -1,0 +1,14 @@
+# Compilación
+build/
+dist/
+instalador/
+fuentes_terceros/
+docs/
+__pycache__/
+
+# Editores y sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+/**
+ * @file version.h
+ * @brief Versión del programa. Archivo generado por CMake a partir de version.h.in:
+ *        no editar; la versión se cambia en project() de CMakeLists.txt.
+ */
+#ifndef JUYADOCSCAN_VERSION_H
+#define JUYADOCSCAN_VERSION_H
+
+#define JUYADOCSCAN_NAME "@PROJECT_NAME@"
+#define JUYADOCSCAN_VERSION "@PROJECT_VERSION@"
+#define JUYADOCSCAN_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define JUYADOCSCAN_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define JUYADOCSCAN_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define JUYADOCSCAN_AUTHOR "@JUYADOCSCAN_AUTHOR@"
+#define JUYADOCSCAN_ORG "@JUYADOCSCAN_ORG@"
+#define JUYADOCSCAN_YEAR "@JUYADOCSCAN_YEAR@"
+#define JUYADOCSCAN_DESCRIPTION "@JUYADOCSCAN_DESCRIPTION@"
+
+#endif

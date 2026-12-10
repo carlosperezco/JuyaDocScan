@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.jpg binary
+
+# Estadísticas de lenguajes de GitHub
+*.h linguist-language=C++
+help/** linguist-documentation
+PC/tools/** linguist-vendored
+*.sh linguist-vendored

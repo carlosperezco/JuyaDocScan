@@ -1,0 +1,114 @@
+# JuyaDocScan - Italiano
+# Formato: chiave = valore. "\n" è un a capo. {1}, {2}... vengono sostituiti.
+
+menu.file = _File
+menu.page = _Pagina
+menu.language = _Lingua
+menu.help = _Aiuto
+
+action.open = _Apri immagini…
+action.open.short = Apri
+action.open.tip = Apri una o più foto di documenti
+action.open.button = Apri immagini…
+action.save = _Salva PDF…
+action.save.short = Salva PDF
+action.save.tip = Crea il PDF con tutte le pagine
+action.discard = Scar_ta tutto
+action.preferences = _Preferenze…
+action.quit = _Esci
+action.rotate_left = Ruota a _sinistra
+action.rotate_left.short = Sinistra
+action.rotate_right = Ruota a _destra
+action.rotate_right.short = Destra
+action.detect = Rile_va angoli
+action.detect.short = Rileva
+action.full = Usa l'immagine _intera
+action.full.short = Intera
+action.filter_all = Applica questo _filtro a tutte le pagine
+action.move_up = Sposta pagina _su
+action.move_down = Sposta pagina _giù
+action.remove = _Rimuovi pagina
+action.support = Sostieni il _progetto…
+action.about = _Informazioni
+
+toolbar.filter.tip = Filtro della pagina
+toolbar.preview = Anteprima
+toolbar.preview.tip = Mostra la pagina come apparirà nel PDF
+toolbar.page_size = Pagina:
+
+page.a4 = A4
+page.letter = Lettera
+page.auto = Automatico
+page.auto.tip = Ogni pagina prende la dimensione della sua immagine (pixel / dpi).
+page.number = Pagina {1}
+
+filter.original = Originale
+filter.enhanced = Migliorato
+filter.gray = Scala di grigi
+filter.bw = Bianco e nero
+
+welcome.message = Apri foto di documenti, regola i quattro angoli di ogni foglio e salvali insieme in un unico PDF.\nTutto viene elaborato su questo computer, senza connessione a internet.
+welcome.drop = Puoi anche trascinare le immagini su questa finestra.
+
+open.title = Apri immagini
+open.filter.images = Immagini (JPEG, PNG, WebP, TIFF, BMP)
+save.title = Salva PDF
+file.prefix = documento
+
+button.open = _Apri
+button.save = _Salva
+button.cancel = _Annulla
+button.close = _Chiudi
+button.ok = _OK
+button.yes = _Sì
+button.open_pdf = Apri PDF
+
+status.ready = Pronto
+status.loading = Caricamento immagini ({1} in attesa)…
+status.pages = {1} pagine
+status.saving = Creazione del PDF…
+status.saved = Salvato: {1}
+status.save_failed = Impossibile salvare il PDF
+status.discarded = Pagine scartate
+
+saved.message = PDF salvato in:\n{1}
+saved.renamed = Esisteva già un file chiamato «{1}». Non è stato sovrascritto: il PDF è stato salvato con un altro nome.
+
+confirm.discard = Scartare tutte le pagine? Non verrà salvato nulla.
+confirm.quit = Ci sono pagine non salvate. Uscire e scartarle?
+
+prefs.title = Preferenze
+prefs.language.system = Lingua del sistema
+prefs.quality = Qualità JPEG
+prefs.quality.tip = Più qualità = file più grande. 85 è un buon equilibrio.
+prefs.dpi = Risoluzione massima (dpi)
+prefs.dpi.tip = 200 dpi bastano per leggere e stampare; 300 per documenti con caratteri molto piccoli.
+
+language.en = English
+language.es = Español
+language.it = Italiano
+
+support.title = Sostieni il progetto
+support.text = Questo programma è gratuito e open source. Se ti è utile, puoi offrire un caffè all'autore.\n\nÈ una donazione volontaria: non dà diritto ad assistenza né a priorità e non è un abbonamento.
+support.open = Apri la pagina delle donazioni
+
+about.description = Trasforma foto di documenti in PDF: corregge la prospettiva, migliora l'immagine e unisce più pagine in un unico file. Funziona senza connessione e non sovrascrive mai i file.
+about.principles = Software libero (licenza MIT), locale e senza telemetria.
+about.libraries = Librerie
+about.ijg = Questo software è basato in parte sul lavoro dell'Independent JPEG Group.
+about.licenses = Licenze di terzi: {1}
+about.mission = La nostra missione è creare soluzioni di ingegneria innovative e di alta qualità, sviluppando software (SW) e firmware (FW) per sistemi domestici e industriali in settori chiave come l'agricoltura, l'allevamento e il settore ospedaliero, sempre con l'obiettivo di beneficiare la comunità, preservare la natura e migliorare la salute umana.
+about.vision = La nostra visione è diventare un punto di riferimento globale nello sviluppo di tecnologie con un impatto positivo sulla società e sull'ambiente. Crediamo in un futuro in cui il rispetto, la diversità e la multiculturalità siano fondamentali, e nel potere di unire la conoscenza teorica all'implementazione pratica per risolvere le sfide del presente e del futuro.
+
+error.read = Impossibile leggere il file.
+error.decode = Il file non è un'immagine supportata (JPEG, PNG, WebP, TIFF o BMP).
+error.corners = Gli angoli non formano un quadrilatero valido.
+error.encode = Impossibile codificare la pagina.
+error.pdf = Impossibile creare il PDF.
+error.write = Impossibile creare il file di destinazione. Verifica che la cartella esista e di avere i permessi di scrittura.
+error.nopages = Non ci sono pagine.
+error.filter = Filtro sconosciuto.
+error.unknown = Errore sconosciuto.
+error.open_file = Impossibile aprire «{1}».
+error.settings = Impossibile salvare le preferenze.
+error.busy = Attendi che il PDF sia stato salvato.
