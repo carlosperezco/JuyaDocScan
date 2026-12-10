@@ -13,6 +13,11 @@
 #    ./empaquetar_windows.sh --fuentes     -> además, código fuente de las bibliotecas
 #                                             incluidas en fuentes_terceros/ (publíquelo
 #                                             junto al instalador; lo pide la LGPL)
+#    ./empaquetar_windows.sh --instalador --fuentes
+#                                          -> todo lo que se publica en un release:
+#                                             instalador/JuyaDocScan-X.Y.Z-win64.exe,
+#                                             instalador/JuyaDocScan-X.Y.Z-third-party-sources.tar
+#                                             e instalador/SHA256SUMS.txt
 #
 #  dist/ sigue la estructura que GTK espera:
 #    bin/        juyadocscan.exe y todas sus DLL (detectadas con objdump)
@@ -52,7 +57,16 @@ need gdk-pixbuf-query-loaders mingw-w64-ucrt-x86_64-gdk-pixbuf2
 need glib-compile-schemas mingw-w64-ucrt-x86_64-glib2
 [ "$INSTALADOR" = 1 ] && need makensis mingw-w64-ucrt-x86_64-nsis
 [ "$INSTALADOR" = 1 ] && need cpack mingw-w64-ucrt-x86_64-cmake
-[ "$FUENTES" = 1 ] && need curl curl
+# Descargadores, en orden: curl de MSYS (certificados de pacman), curl de UCRT64 y el
+# curl.exe de Windows (usa el almacén de certificados de Windows, útil si un antivirus o
+# proxy inspecciona HTTPS). Todos verifican el certificado.
+CURLS=()
+for c in /usr/bin/curl "$PREFIX/bin/curl" /c/Windows/System32/curl.exe; do
+    [ -x "$c" ] && CURLS+=("$c")
+done
+[ "$FUENTES" = 1 ] && [ ${#CURLS[@]} -eq 0 ] && FALTAN+=("curl  ->  pacman -S --needed curl")
+[ "$INSTALADOR" = 1 ] && need sha256sum coreutils
+[ "$INSTALADOR" = 1 ] && [ "$FUENTES" = 1 ] && need tar tar
 [ -d "$PREFIX/share/icons/Adwaita" ] || FALTAN+=("iconos Adwaita  ->  pacman -S --needed mingw-w64-ucrt-x86_64-adwaita-icon-theme")
 if [ ${#FALTAN[@]} -gt 0 ]; then
     echo "Faltan herramientas. Instálelas y vuelva a ejecutar el script:" >&2
@@ -190,10 +204,29 @@ cp ../THIRD_PARTY_NOTICES.md "$RUNTIME/licenses/"
 if [ "$FUENTES" = 1 ]; then
     echo ">> Descargando el código fuente de los paquetes incluidos a fuentes_terceros/"
     mkdir -p fuentes_terceros
-    grep -o 'https://mirror[^ ]*' "$SOURCES_LIST" | while read -r u; do
-        [ -f "fuentes_terceros/$(basename "$u")" ] || curl -fL --retry 3 -o "fuentes_terceros/$(basename "$u")" "$u" \
-            || echo "   No se pudo descargar $u" >&2
-    done
+    FALLOS=0
+    while read -r u; do
+        f="fuentes_terceros/$(basename "$u")"
+        [ -s "$f" ] && continue
+        echo "   $(basename "$u")"
+        OK=0
+        for c in "${CURLS[@]}"; do
+            if "$c" -fsSL --retry 3 -o "$f.part" "$u"; then OK=1; break; fi
+        done
+        if [ "$OK" = 0 ]; then
+            echo "   No se pudo descargar $u" >&2
+            rm -f "$f.part" 2>/dev/null || true
+            FALLOS=$((FALLOS + 1))
+            continue
+        fi
+        mv "$f.part" "$f"
+    done < <(grep -o 'https://mirror[^ ]*' "$SOURCES_LIST")
+    if [ "$FALLOS" -gt 0 ]; then
+        echo "Error: no se pudieron descargar $FALLOS paquetes fuente (probado con: ${CURLS[*]}). Revise la conexión y vuelva a ejecutar (lo ya descargado se conserva)." >&2
+        echo "Si el error es de certificado: pacman -S --needed ca-certificates mingw-w64-ucrt-x86_64-ca-certificates && update-ca-trust" >&2
+        exit 1
+    fi
+    echo ">> Fuentes en fuentes_terceros/ ($(ls fuentes_terceros | wc -l) archivos)"
 fi
 
 cp -r "$RUNTIME/." "$DIST/"
@@ -211,5 +244,17 @@ if [ "$INSTALADOR" = 1 ]; then
     (cd "$BUILD" && cpack -G NSIS)
     mkdir -p instalador
     mv "$BUILD"/JuyaDocScan-*-win64.exe instalador/
-    echo ">> Instalador en instalador/"
+    VERSION="$(sed -n 's/^project(JuyaDocScan VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)"
+    PUBLICAR=("JuyaDocScan-$VERSION-win64.exe")
+    if [ "$FUENTES" = 1 ]; then
+        # Los paquetes fuente ya vienen comprimidos (.tar.zst): basta un .tar que los agrupe.
+        echo ">> Agrupando las fuentes de terceros"
+        tar -cf "instalador/JuyaDocScan-$VERSION-third-party-sources.tar" -C fuentes_terceros .
+        PUBLICAR+=("JuyaDocScan-$VERSION-third-party-sources.tar")
+    else
+        echo ">> AVISO: sin --fuentes no se genera el archivo de fuentes de terceros, necesario al publicar." >&2
+    fi
+    (cd instalador && sha256sum "${PUBLICAR[@]}" > SHA256SUMS.txt)
+    echo ">> Archivos para publicar en instalador/:"
+    printf '   %s\n' "${PUBLICAR[@]}" SHA256SUMS.txt
 fi
